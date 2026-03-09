@@ -1,0 +1,13 @@
+@if (!isEditing()) {
+  <li>
+    <a [routerLink]="['/tasks', index]">{{ task | truncate:30 | capitalize }}</a>
+    <button (click)="onDelete()">✕</button>
+    <button (click)="startEdit()">Edit</button>
+  </li>
+} @else {
+  <li>
+    <input type="text" [(ngModel)]="editValue" />
+    <button (click)="saveEdit()">Save</button>
+    <button (click)="cancelEdit()">Cancel</button>
+  </li>
+}

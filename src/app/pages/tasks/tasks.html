@@ -1,0 +1,42 @@
+<h2>Tasks Page</h2>
+
+<div class="pipe-examples">
+  <p>{{ 'hello world' | uppercase }}</p>        <!-- HELLO WORLD -->
+  <p>{{ 'HELLO WORLD' | lowercase }}</p>        <!-- hello world -->
+  <p>{{ 3.14159 | number:'1.2-2' }}</p>         <!-- 3.14 -->
+  <p>{{ today | date:'dd/MM/yyyy' }}</p>         <!-- 09/03/2026 -->
+  <p>{{ today | date:'fullDate' }}</p>           <!-- Monday, March 9, 2026 -->
+  <p>{{ 100 | currency: 'RON'}}</p>
+</div>
+
+<div>
+  <input
+    type="text"
+    [value]="newTask()"
+    (input)="newTask.set($any($event.target).value)"
+    placeholder="New task..."
+  />
+  <button (click)="addTask()">Add Task</button>
+</div>
+
+<div>
+  <input 
+    type="text"
+    [value]="searchTerm()"
+    (input)="searchTerm.set($any($event.target).value)"
+    placeholder="Search tasks..."
+  />
+</div>
+
+<ul>
+  @for (task of filteredTasks(); track $index) {
+    <app-task-item
+      [task]="task"
+      [index]="$index"
+      (deleteTask)="removeTask($event)"
+      (editTask)="updateTask($event)"
+    />
+  } @empty {
+    <li>No tasks yet!</li>
+  }
+</ul>

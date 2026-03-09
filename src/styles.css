@@ -1,1 +1,395 @@
-/* You can add global styles to this file, and also import other style files */
+/* ===========================
+   GLOBAL STYLES — Task Manager
+   Dark theme, clean & modern
+   =========================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+/* === CSS Variables === */
+:root {
+  --bg:           #0f0f0f;
+  --bg-card:      #1a1a1a;
+  --bg-input:     #222222;
+  --border:       #2e2e2e;
+  --accent:       #6ee7b7;
+  --accent-dim:   #3d8a6e;
+  --danger:       #f87171;
+  --text:         #e5e5e5;
+  --text-muted:   #737373;
+  --radius:       8px;
+  --transition:   0.2s ease;
+}
+
+/* === Reset === */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* === Typography === */
+h1 {
+  font-family: 'Space Mono', monospace;
+  font-size: 1.4rem;
+  letter-spacing: -0.02em;
+  color: var(--accent);
+}
+
+h2 {
+  font-family: 'Space Mono', monospace;
+  font-size: 1.1rem;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  margin-bottom: 1.5rem;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+  transition: opacity var(--transition);
+}
+
+a:hover {
+  opacity: 0.75;
+}
+
+p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+/* === Layout === */
+app-root {
+  display: block;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 1.5rem 4rem;
+}
+
+/* === Navbar === */
+nav {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 2.5rem;
+}
+
+nav a {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  transition: color var(--transition);
+}
+
+nav a:hover {
+  color: var(--accent);
+  opacity: 1;
+}
+
+nav span {
+  margin-left: auto;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-family: 'Space Mono', monospace;
+}
+
+/* === Buttons === */
+button {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 500;
+  padding: 0.45rem 1rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text);
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+button:disabled:hover {
+  border-color: var(--border);
+  color: var(--text);
+}
+
+/* Buton primary — Add Task, Login, Register */
+button[type="submit"],
+.btn-primary {
+  background: var(--accent);
+  color: #0f0f0f;
+  border-color: var(--accent);
+  font-weight: 600;
+}
+
+button[type="submit"]:hover {
+  background: var(--accent-dim);
+  border-color: var(--accent-dim);
+  color: var(--text);
+}
+
+/* Buton delete ✕ */
+button:has(+ button),
+li button:first-of-type {
+  padding: 0.35rem 0.6rem;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* Buton logout */
+nav button {
+  padding: 0.3rem 0.8rem;
+  font-size: 0.75rem;
+  font-family: 'Space Mono', monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--danger);
+  border-color: var(--danger);
+  background: transparent;
+  margin-left: auto;
+}
+
+nav button:hover {
+  background: var(--danger);
+  color: #0f0f0f;
+}
+
+/* === Inputs === */
+input[type="text"],
+input[type="email"],
+input[type="password"] {
+  width: 100%;
+  padding: 0.6rem 0.9rem;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem;
+  transition: border-color var(--transition);
+  outline: none;
+}
+
+input:focus {
+  border-color: var(--accent);
+}
+
+input::placeholder {
+  color: var(--text-muted);
+}
+
+/* === Tasks Page === */
+.pipe-examples {
+  display: none; /* ascunde exemplele de pipes în producție */
+}
+
+/* Input row — add task + search */
+app-tasks > div {
+  display: flex;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+}
+
+app-tasks > div input {
+  flex: 1;
+}
+
+app-tasks > div button {
+  white-space: nowrap;
+}
+
+/* Lista de tasks */
+ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+/* === Task Item === */
+li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: border-color var(--transition);
+}
+
+li:hover {
+  border-color: #3e3e3e;
+}
+
+li a {
+  flex: 1;
+  color: var(--text);
+  font-size: 0.9rem;
+  transition: color var(--transition);
+}
+
+li a:hover {
+  color: var(--accent);
+  opacity: 1;
+}
+
+li input[type="text"] {
+  flex: 1;
+  padding: 0.35rem 0.6rem;
+  font-size: 0.85rem;
+}
+
+li button {
+  padding: 0.3rem 0.6rem;
+  font-size: 0.75rem;
+  flex-shrink: 0;
+}
+
+/* === Task Detail === */
+app-task-detail > div {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2rem;
+}
+
+app-task-detail h2 {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 0.5rem;
+}
+
+app-task-detail p {
+  font-size: 1.1rem;
+  color: var(--text);
+  margin-bottom: 1.5rem;
+  line-height: 1.5;
+}
+
+app-task-detail a {
+  font-size: 0.85rem;
+  font-family: 'Space Mono', monospace;
+  color: var(--text-muted);
+}
+
+app-task-detail a:hover {
+  color: var(--accent);
+  opacity: 1;
+}
+
+/* === Login & Signup === */
+app-login > div,
+app-signup > div {
+  max-width: 400px;
+  margin: 3rem auto;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2rem;
+}
+
+app-login h2,
+app-signup h2 {
+  margin-bottom: 1.75rem;
+  text-align: center;
+}
+
+form > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-bottom: 1.1rem;
+}
+
+label {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-family: 'Space Mono', monospace;
+}
+
+form p {
+  font-size: 0.78rem;
+  color: var(--danger);
+  margin-top: 0.2rem;
+}
+
+form > button[type="submit"] {
+  width: 100%;
+  padding: 0.65rem;
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+}
+
+/* Link signup din login */
+form > div:last-of-type {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  text-align: center;
+  margin-top: 1rem;
+  flex-direction: row;
+  justify-content: center;
+  gap: 0.3rem;
+}
+
+/* Error message */
+form + p,
+div > p[style] {
+  font-size: 0.82rem;
+  color: var(--danger) !important;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+/* === Home Page === */
+app-home {
+  display: block;
+  text-align: center;
+  padding: 4rem 0;
+  color: var(--text-muted);
+  font-family: 'Space Mono', monospace;
+  font-size: 0.85rem;
+}
+
+/* === Scrollbar === */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
